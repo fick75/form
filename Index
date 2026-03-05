@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación Tutorial CITRO - UV</title>
+    <style>
+        :root {
+            --uv-green: #004d40;
+            --uv-accent: #2e7d32;
+            --uv-red: #c62828;
+            --bg-gray: #f4f4f4;
+        }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: var(--bg-gray); padding: 20px; color: #333; }
+        .container { max-width: 850px; margin: 0 auto; background: #fff; padding: 40px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border-radius: 8px; }
+        
+        .header { text-align: center; border-bottom: 3px solid var(--uv-green); padding-bottom: 10px; margin-bottom: 20px; }
+        .header h3 { margin: 5px 0; color: #555; font-size: 0.9em; }
+        h1 { color: var(--uv-green); text-align: center; font-size: 1.5em; text-transform: uppercase; }
+
+        .grid-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+        label { font-weight: bold; font-size: 0.85em; display: block; margin-bottom: 5px; }
+        input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th { background: var(--uv-green); color: white; padding: 12px; font-size: 0.85em; }
+        td { border: 1px solid #ddd; padding: 10px; vertical-align: top; }
+        
+        .firmas { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 50px; }
+        .linea-firma { border-top: 1px solid #000; text-align: center; padding-top: 5px; font-size: 0.8em; font-weight: bold; margin-top: 40px; }
+
+        .acciones { 
+            background: #e8f5e9; padding: 20px; border-radius: 8px; margin-top: 30px; 
+            text-align: center; border: 1px dashed var(--uv-green);
+        }
+        button { 
+            padding: 12px 25px; cursor: pointer; border: none; border-radius: 5px; 
+            font-weight: bold; margin: 5px; transition: 0.3s;
+        }
+        .btn-pdf { background: var(--uv-green); color: white; }
+        .btn-csv { background: #555; color: white; }
+        .btn-clear { background: var(--uv-red); color: white; }
+        #csv-output { width: 100%; height: 60px; margin-top: 15px; display: none; font-family: monospace; border: 2px solid var(--uv-green); }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; border: none; width: 100%; max-width: 100%; }
+            .acciones, button, #csv-output { display: none !important; }
+            input, textarea, select { border: none !important; background: transparent; padding: 0; appearance: none; -webkit-appearance: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="formulario-principal">
+    <form id="evaluacionForm">
+        <div class="header">
+            <h3>UNIVERSIDAD VERACRUZANA</h3>
+            <h3>CENTRO DE INVESTIGACIONES TROPICALES (CITRO)</h3>
+            <h3>POSGRADO EN ECOLOGÍA TROPICAL</h3>
+        </div>
+
+        <h1>Acta de Evaluación Tutorial</h1>
+
+        <div class="grid-campos">
+            <div>
+                <label>Periodo Escolar</label>
+                <input type="text" id="periodo" placeholder="Ej. 2026A">
+            </div>
+            <div>
+                <label>Fecha</label>
+                <input type="date" id="fecha">
+            </div>
+            <div>
+                <label>Estudiante</label>
+                <input type="text" id="estudiante">
+            </div>
+            <div>
+                <label>Programa</label>
+                <select id="programa">
+                    <option value="Maestría">Maestría</option>
+                    <option value="Doctorado">Doctorado</option>
+                </select>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 40%;">Criterio</th>
+                    <th style="width: 15%;">Nivel</th>
+                    <th>Justificación</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Rigor Metodológico</strong></td>
+                    <td><select class="nota"><option>IN</option><option>ED</option><option>CO</option><option>SO</option></select></td>
+                    <td><textarea class="justif"></textarea></td>
+                </tr>
+                <tr>
+                    <td><strong>Análisis de Resultados</strong></td>
+                    <td><select class="nota"><option>IN</option><option>ED</option><option>CO</option><option>SO</option></select></td>
+                    <td><textarea class="justif"></textarea></td>
+                </tr>
+                <tr>
+                    <td><strong>Ética y Originalidad</strong></td>
+                    <td><select class="nota"><option>IN</option><option>ED</option><option>CO</option><option>SO</option></select></td>
+                    <td><textarea class="justif"></textarea></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <label>Dictamen Final:</label>
+        <select id="dictamen">
+            <option value="Aprobado">Aprobado</option>
+            <option value="Condicionado">Condicionado</option>
+            <option value="No Aprobado">No Aprobado</option>
+        </select>
+
+        <div class="firmas">
+            <div class="linea-firma">Director(a) de Tesis</div>
+            <div class="linea-firma">Asesor(a) Interno/Externo</div>
+            <div class="linea-firma">Asesor(a) Interno/Externo</div>
+            <div class="linea-firma">Estudiante (Conformidad)</div>
+        </div>
+    </form>
+
+    <div class="acciones">
+        <button class="btn-pdf" onclick="window.print()">Descargar PDF</button>
+        <button class="btn-csv" onclick="generarCSV()">Generar CSV</button>
+        <button class="btn-clear" onclick="limpiarFormulario()">Limpiar Formulario</button>
+        <textarea id="csv-output" readonly placeholder="Fila CSV lista para copiar..."></textarea>
+    </div>
+</div>
+
+<script>
+function generarCSV() {
+    const p = document.getElementById('periodo').value || "S/D";
+    const f = document.getElementById('fecha').value || "S/D";
+    const e = document.getElementById('estudiante').value || "S/D";
+    const prog = document.getElementById('programa').value;
+    const dict = document.getElementById('dictamen').value;
+    
+    const notas = Array.from(document.querySelectorAll('.nota')).map(n => n.value);
+    const justifs = Array.from(document.querySelectorAll('.justif')).map(j => j.value.replace(/,/g, ";").replace(/\n/g, " "));
+
+    const csvRow = [p, f, e, prog, ...notas, ...justifs, dict].join(",");
+    
+    const output = document.getElementById('csv-output');
+    output.style.display = "block";
+    output.value = csvRow;
+    output.select();
+}
+
+function limpiarFormulario() {
+    if (confirm("¿Estás seguro de que deseas borrar todos los campos del formulario?")) {
+        document.getElementById("evaluacionForm").reset();
+        document.getElementById("csv-output").value = "";
+        document.getElementById("csv-output").style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>
